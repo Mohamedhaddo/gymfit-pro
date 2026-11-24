@@ -6,6 +6,11 @@
 
 session_start();
 
+// Pongo la hora de España para que las fechas y horas salgan bien,
+// porque XAMPP a veces viene configurado con otra zona horaria.
+// Referencia: https://www.php.net/manual/es/function.date-default-timezone-set.php
+date_default_timezone_set('Europe/Madrid');
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/models/Usuario.php';
 

@@ -36,7 +36,13 @@
     box-sizing: border-box;
 }
 
+/* Pongo el body en columna con flex y le digo que mida como mínimo toda la altura
+   de la ventana. Así, en las páginas con poco contenido (como la de error o el login)
+   el pie se queda abajo del todo y no a mitad de pantalla. */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: var(--fuente);
     font-size: 16px;
     line-height: 1.6;
@@ -148,8 +154,11 @@ a:hover {
 /* CONTENIDO PRINCIPAL
    Le dejo el mismo margen a los lados que tiene la cabecera, 30px, para que
    todo quede alineado. El ancho máximo es para que en pantallas muy grandes
-   no se estire demasiado. */
+   no se estire demasiado. Con flex: 1 el contenido ocupa todo el hueco que sobra
+   entre la cabecera y el pie, que es lo que empuja el pie hacia abajo. */
 .contenido {
+    flex: 1;
+    width: 100%;
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 30px;
@@ -250,4 +259,69 @@ a:hover {
 .tarjeta p {
     font-size: 14px;
     color: var(--color-texto-suave);
+}
+
+
+/* FRANJA FINAL "EMPIEZA HOY MISMO"
+   Una caja con el fondo un poco más claro para que se separe del resto,
+   y el botón en morado para que no se confunda con el de la portada */
+.bloque-cta {
+    padding: 34px 30px;
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.bloque-cta h2 {
+    margin-bottom: 6px;
+}
+
+.bloque-cta p {
+    color: var(--color-texto-suave);
+    margin-bottom: 20px;
+}
+
+.bloque-cta .boton {
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+.bloque-cta .boton:hover {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+
+/* PÁGINA DE ERROR
+   Aprovecho el mismo estilo de bloque pero centrado y con más aire */
+.bloque-404 {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.bloque-404 p {
+    color: var(--color-texto-suave);
+    margin-bottom: 24px;
+}
+
+
+/* PIE DE PÁGINA
+   El nombre de la web y debajo la fecha en el color de acento, como en el prototipo */
+.pie {
+    margin-top: 50px;
+    padding: 22px 30px;
+    border-top: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.pie p {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+.pie .reloj {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-acento);
 }
