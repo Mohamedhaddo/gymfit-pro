@@ -1,0 +1,321 @@
+/* Hoja de estilos de GymFit Pro, hecha a mano y sin ningún framework.
+   De momento está pensada para la vista de escritorio, siguiendo el prototipo
+   que hice en Figma. La adaptación a tablet y móvil la haré más adelante. */
+
+
+/* Aquí guardo como variables los colores y valores que se repiten por toda la web,
+   así si quiero cambiar uno lo hago solo en este sitio. Son los mismos colores
+   que usé en el prototipo. Cómo funcionan las variables lo saqué de
+   https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties */
+:root {
+    --color-fondo: #0a0a0f;
+    --color-superficie: #1a1a2e;
+    --color-tarjeta: #16213e;
+    --color-acento: #00d4ff;
+    --color-secundario: #7c3aed;
+    --color-texto: #e8e8f0;
+    --color-texto-suave: #9090a8;
+    --color-exito: #10b981;
+    --color-error: #ef4444;
+    --color-borde: #2b2b40;
+    --color-boton-oscuro: #242440;
+    --radio: 12px;
+    --transicion: 0.3s ease;
+    /* Uso las fuentes que ya trae el sistema para no tener que cargar ninguna de fuera */
+    --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+/* Quito los márgenes que ponen los navegadores por defecto.
+   Con box-sizing: border-box el padding y el borde cuentan dentro del ancho,
+   así cuando digo que algo mide 300px mide 300px de verdad.
+   Está bien explicado en https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Pongo el body en columna con flex y le digo que mida como mínimo toda la altura
+   de la ventana. Así, en las páginas con poco contenido (como la de error o el login)
+   el pie se queda abajo del todo y no a mitad de pantalla. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--fuente);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+a {
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: color var(--transicion);
+}
+
+a:hover {
+    color: var(--color-secundario);
+}
+
+
+/* La cabecera es una barra que ocupa todo el ancho, con el logo a la izquierda
+   y el menú a la derecha. Uso flexbox para ponerlos en la misma línea y
+   space-between para mandar cada uno a un extremo. */
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 30px;
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+/* La palabra "Fit" del logo va en el color de acento, igual que en el prototipo */
+.logo span {
+    color: var(--color-acento);
+}
+
+.logo:hover {
+    color: var(--color-texto);
+}
+
+/* El menú también es flex, para que los enlaces vayan en fila con la misma separación */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.menu-principal a {
+    color: var(--color-texto);
+    font-size: 14px;
+}
+
+.menu-principal a:hover {
+    color: var(--color-acento);
+}
+
+/* Los dos últimos enlaces del menú (Entrar y Registrarse, o Cerrar sesión)
+   tienen forma de botón redondeado */
+.menu-principal .enlace-boton {
+    padding: 6px 18px;
+    border-radius: 50px;
+    background-color: var(--color-boton-oscuro);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.menu-principal .enlace-boton-destacado {
+    padding: 6px 18px;
+    border-radius: 50px;
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Al pasar el ratón por el botón azul no le cambio el color del texto,
+   si no se dejaría de leer sobre el fondo azul */
+.menu-principal .enlace-boton-destacado:hover {
+    color: var(--color-fondo);
+    background-color: var(--color-texto);
+}
+
+
+/* Mensajes de aviso que salen debajo de la cabecera después de registrarse,
+   entrar o cerrar sesión. Verde si todo ha ido bien y rojo si algo ha fallado */
+.mensaje {
+    margin: 20px 30px 0;
+    padding: 14px 20px;
+    border-radius: var(--radio);
+    font-weight: bold;
+}
+
+.mensaje-exito {
+    background-color: var(--color-exito);
+    color: #04231a;
+}
+
+.mensaje-error {
+    background-color: var(--color-error);
+    color: #ffffff;
+}
+
+
+/* Al contenido principal le dejo el mismo margen a los lados que tiene la
+   cabecera, 30px, para que todo quede alineado. El ancho máximo es para que en pantallas muy grandes
+   no se estire demasiado. Con flex: 1 el contenido ocupa todo el hueco que sobra
+   entre la cabecera y el pie, que es lo que empuja el pie hacia abajo. */
+.contenido {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+
+/* Este es el botón general, el que uso en la portada y en el resto de
+   llamadas a la acción de la web.
+   Al pasar el ratón lo subo un poco con transform para que se note que se puede pulsar. */
+.boton {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.boton:hover {
+    color: var(--color-fondo);
+    background-color: var(--color-texto);
+    transform: translateY(-2px);
+}
+
+
+/* La portada es la caja grande de arriba con el mensaje principal. En el prototipo
+   es un degradado del morado al color del fondo, y aquí lo hago con linear-gradient,
+   que viene explicado en https://developer.mozilla.org/es/docs/Web/CSS/gradient/linear-gradient */
+.portada {
+    margin-top: 22px;
+    padding: 80px 30px;
+    border-radius: var(--radio);
+    background-image: linear-gradient(to bottom right, var(--color-secundario), var(--color-fondo));
+    text-align: center;
+}
+
+.portada h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.portada p {
+    font-size: 17px;
+    color: #d8d8e8;
+    margin-bottom: 28px;
+}
+
+
+/* Cada sección que va después de la portada, con su título */
+.bloque {
+    margin-top: 50px;
+}
+
+.bloque h2 {
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+
+/* Para las cuatro tarjetas de "¿Por qué GymFit Pro?" uso grid con cuatro columnas
+   iguales (1fr cada una), así salen en una sola fila como en el prototipo.
+   Para el grid me guié por https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout */
+.rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* Cada tarjeta lleva arriba una línea gruesa del color de acento, que es
+   el detalle que les di en el prototipo para que destaquen */
+.tarjeta {
+    min-height: 150px;
+    padding: 22px 20px;
+    border: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-acento);
+    border-radius: var(--radio);
+    background-color: var(--color-tarjeta);
+    transition: transform var(--transicion);
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.tarjeta h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+
+/* La franja de "Empieza hoy mismo" es una caja con el fondo un poco más claro para que se separe del resto,
+   y el botón en morado para que no se confunda con el de la portada */
+.bloque-cta {
+    padding: 34px 30px;
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.bloque-cta h2 {
+    margin-bottom: 6px;
+}
+
+.bloque-cta p {
+    color: var(--color-texto-suave);
+    margin-bottom: 20px;
+}
+
+.bloque-cta .boton {
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+.bloque-cta .boton:hover {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+
+/* En la página de error aprovecho el mismo bloque, pero centrado y con más aire */
+.bloque-404 {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.bloque-404 p {
+    color: var(--color-texto-suave);
+    margin-bottom: 24px;
+}
+
+
+/* En el pie va el nombre de la web y debajo la fecha en el color de acento,
+   igual que en el prototipo */
+.pie {
+    margin-top: 50px;
+    padding: 22px 30px;
+    border-top: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.pie p {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+.pie .reloj {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-acento);
+}
