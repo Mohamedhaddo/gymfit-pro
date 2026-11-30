@@ -3,10 +3,10 @@
    que hice en Figma. La adaptación a tablet y móvil la haré más adelante. */
 
 
-/* Colores y valores que se repiten por toda la web.
-   Los guardo como variables para poder cambiarlos todos desde aquí.
-   Son los mismos colores que usé en el prototipo.
-   Referencia: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties */
+/* Aquí guardo como variables los colores y valores que se repiten por toda la web,
+   así si quiero cambiar uno lo hago solo en este sitio. Son los mismos colores
+   que usé en el prototipo. Cómo funcionan las variables lo saqué de
+   https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties */
 :root {
     --color-fondo: #0a0a0f;
     --color-superficie: #1a1a2e;
@@ -29,7 +29,7 @@
 /* Quito los márgenes que ponen los navegadores por defecto.
    Con box-sizing: border-box el padding y el borde cuentan dentro del ancho,
    así cuando digo que algo mide 300px mide 300px de verdad.
-   Referencia: https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing */
+   Está bien explicado en https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing */
 * {
     margin: 0;
     padding: 0;
@@ -61,9 +61,9 @@ a:hover {
 }
 
 
-/* CABECERA
-   Una barra que ocupa todo el ancho con el logo a la izquierda y el menú a la derecha.
-   Uso flexbox para ponerlos en la misma línea y separarlos con space-between. */
+/* La cabecera es una barra que ocupa todo el ancho, con el logo a la izquierda
+   y el menú a la derecha. Uso flexbox para ponerlos en la misma línea y
+   space-between para mandar cada uno a un extremo. */
 .cabecera {
     display: flex;
     justify-content: space-between;
@@ -131,8 +131,8 @@ a:hover {
 }
 
 
-/* MENSAJES DE AVISO
-   Son los que salen debajo de la cabecera después de registrarse, entrar, etc. */
+/* Mensajes de aviso que salen debajo de la cabecera después de registrarse,
+   entrar o cerrar sesión. Verde si todo ha ido bien y rojo si algo ha fallado */
 .mensaje {
     margin: 20px 30px 0;
     padding: 14px 20px;
@@ -151,9 +151,8 @@ a:hover {
 }
 
 
-/* CONTENIDO PRINCIPAL
-   Le dejo el mismo margen a los lados que tiene la cabecera, 30px, para que
-   todo quede alineado. El ancho máximo es para que en pantallas muy grandes
+/* Al contenido principal le dejo el mismo margen a los lados que tiene la
+   cabecera, 30px, para que todo quede alineado. El ancho máximo es para que en pantallas muy grandes
    no se estire demasiado. Con flex: 1 el contenido ocupa todo el hueco que sobra
    entre la cabecera y el pie, que es lo que empuja el pie hacia abajo. */
 .contenido {
@@ -165,8 +164,8 @@ a:hover {
 }
 
 
-/* BOTÓN GENERAL
-   Lo uso en la portada y en el resto de llamadas a la acción de la web.
+/* Este es el botón general, el que uso en la portada y en el resto de
+   llamadas a la acción de la web.
    Al pasar el ratón lo subo un poco con transform para que se note que se puede pulsar. */
 .boton {
     display: inline-block;
@@ -188,10 +187,9 @@ a:hover {
 }
 
 
-/* PORTADA
-   La caja grande de arriba con el mensaje principal. En el prototipo es un
-   degradado que va del morado al color del fondo, y aquí lo hago con linear-gradient.
-   Referencia: https://developer.mozilla.org/es/docs/Web/CSS/gradient/linear-gradient */
+/* La portada es la caja grande de arriba con el mensaje principal. En el prototipo
+   es un degradado del morado al color del fondo, y aquí lo hago con linear-gradient,
+   que viene explicado en https://developer.mozilla.org/es/docs/Web/CSS/gradient/linear-gradient */
 .portada {
     margin-top: 22px;
     padding: 80px 30px;
@@ -213,8 +211,7 @@ a:hover {
 }
 
 
-/* BLOQUES DE CONTENIDO
-   Cada sección de la página después de la portada, con su título */
+/* Cada sección que va después de la portada, con su título */
 .bloque {
     margin-top: 50px;
 }
@@ -225,10 +222,9 @@ a:hover {
 }
 
 
-/* TARJETAS
-   Las cuatro tarjetas de "¿Por qué GymFit Pro?". Uso grid con cuatro columnas
-   iguales (1fr cada una) para que salgan en una sola fila como en el prototipo.
-   Referencia: https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout */
+/* Para las cuatro tarjetas de "¿Por qué GymFit Pro?" uso grid con cuatro columnas
+   iguales (1fr cada una), así salen en una sola fila como en el prototipo.
+   Para el grid me guié por https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout */
 .rejilla-tarjetas {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -262,8 +258,7 @@ a:hover {
 }
 
 
-/* FRANJA FINAL "EMPIEZA HOY MISMO"
-   Una caja con el fondo un poco más claro para que se separe del resto,
+/* La franja de "Empieza hoy mismo" es una caja con el fondo un poco más claro para que se separe del resto,
    y el botón en morado para que no se confunda con el de la portada */
 .bloque-cta {
     padding: 34px 30px;
@@ -292,8 +287,7 @@ a:hover {
 }
 
 
-/* PÁGINA DE ERROR
-   Aprovecho el mismo estilo de bloque pero centrado y con más aire */
+/* En la página de error aprovecho el mismo bloque, pero centrado y con más aire */
 .bloque-404 {
     padding: 60px 0;
     text-align: center;
@@ -305,8 +299,8 @@ a:hover {
 }
 
 
-/* PIE DE PÁGINA
-   El nombre de la web y debajo la fecha en el color de acento, como en el prototipo */
+/* En el pie va el nombre de la web y debajo la fecha en el color de acento,
+   igual que en el prototipo */
 .pie {
     margin-top: 50px;
     padding: 22px 30px;

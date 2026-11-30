@@ -1,14 +1,14 @@
 <?php
 // Este es el único archivo por el que se entra a la web.
 // Todas las direcciones son del tipo index.php?pagina=algo, y según lo que venga
-// en "pagina" decido qué vista cargo. Así tengo todo controlado desde un mismo sitio
-// y no hay archivos sueltos a los que se pueda entrar directamente.
+// en "pagina" decido qué vista cargo. Así todo pasa por el mismo sitio, y es aquí
+// donde compruebo, antes de enseñar nada, si el usuario tiene permiso para verlo.
 
 session_start();
 
 // Pongo la hora de España para que las fechas y horas salgan bien,
 // porque XAMPP a veces viene configurado con otra zona horaria.
-// Referencia: https://www.php.net/manual/es/function.date-default-timezone-set.php
+// Cómo funciona lo miré en https://www.php.net/manual/es/function.date-default-timezone-set.php
 date_default_timezone_set('Europe/Madrid');
 
 require_once __DIR__ . '/config/database.php';
@@ -104,7 +104,7 @@ switch ($pagina) {
 
     // Cualquier página que no exista cae aquí. Además de enseñar la página de error,
     // le digo al navegador que es un error 404 con http_response_code().
-    // Referencia: https://www.php.net/manual/es/function.http-response-code.php
+    // Lo saqué de https://www.php.net/manual/es/function.http-response-code.php
     default:
         http_response_code(404);
         $titulo = 'Página no encontrada';

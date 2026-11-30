@@ -1,10 +1,10 @@
-# mi copia de referencia del codigo, no se sube al repositorio
+# mi copia de referencia del código, no se sube al repositorio
 _referencia/
 
-# configuracion con la contraseña de la base de datos
+# configuración con la contraseña de la base de datos
 config/database.php
 
-# imagenes que suben los usuarios, solo dejo la carpeta
+# imágenes que suben los usuarios, solo dejo la carpeta
 public/uploads/actividades/*
 !public/uploads/actividades/.gitkeep
 

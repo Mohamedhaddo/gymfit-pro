@@ -6,7 +6,7 @@ Habrá dos tipos de usuario. El socio, que puede ver las actividades, reservar y
 
 ## Estado del proyecto
 
-Ahora mismo el proyecto está en la fase de diseño. Ya he entregado la propuesta inicial y el prototipo de la página principal, y a partir de aquí iré subiendo poco a poco la parte de programación.
+Ya he entregado la propuesta inicial, el prototipo de la página principal y la versión de escritorio de esa página hecha con HTML y CSS. En la parte de programación ya funcionan la base de datos, las plantillas de cabecera y pie, el registro de usuarios y el login con los dos tipos de usuario, socio y administrador. Lo siguiente que voy a hacer es la parte de las actividades y las reservas.
 
 En la carpeta `docs/entregas` están los documentos de las entregas que llevo hechas hasta ahora.
 

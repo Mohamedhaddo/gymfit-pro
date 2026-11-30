@@ -4,12 +4,12 @@
     <h2>Crear cuenta</h2>
     <p>Regístrate para poder reservar tu plaza en las clases.</p>
 
-    <!-- El formulario se valida con los atributos de HTML5 antes de enviarse.
-         required obliga a rellenar el campo, type="email" comprueba que tenga forma de email,
-         minlength y maxlength limitan la longitud, y pattern obliga a que el texto
-         cumpla una expresión regular. El title es el mensaje que enseña el navegador
-         cuando el pattern no se cumple.
-         Referencia del atributo pattern: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern -->
+    <!-- Este formulario lo valida el propio navegador con HTML5 antes de enviarlo.
+         Con required el campo no se puede dejar vacío, con type="email" tiene que tener
+         forma de email, minlength y maxlength marcan la longitud y pattern obliga a que
+         lo escrito cumpla una expresión regular. Lo que pongo en title es el aviso que
+         sale cuando no se cumple el pattern. El atributo pattern lo estuve mirando en
+         https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern -->
     <form action="index.php?pagina=procesar_registro" method="POST" class="formulario">
 
         <div class="campo">

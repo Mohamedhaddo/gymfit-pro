@@ -6,7 +6,7 @@
     // date() me da los números y yo los cambio por los nombres con estos dos arrays.
     // date('w') devuelve el día de la semana de 0 (domingo) a 6 (sábado), y date('n') el mes de 1 a 12,
     // por eso al mes le resto 1, porque los arrays empiezan en la posición 0.
-    // Referencia: https://www.php.net/manual/es/function.date.php
+    // Las letras que acepta date() están todas en https://www.php.net/manual/es/function.date.php
     $diasSemana = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     $meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
               'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

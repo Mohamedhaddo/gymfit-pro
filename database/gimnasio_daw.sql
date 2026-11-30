@@ -72,7 +72,7 @@ CREATE TABLE ejercicios (
 -- socio@gymfit.com con la contraseña Socio1234
 -- Las contraseñas van cifradas con bcrypt, el mismo formato que genera
 -- password_hash() de PHP, para que el login las pueda comprobar con password_verify().
--- Referencia: https://www.php.net/manual/es/function.password-hash.php
+-- Lo explica el manual de PHP en https://www.php.net/manual/es/function.password-hash.php
 INSERT INTO usuarios (nombre, email, password, rol) VALUES
 ('Administrador GymFit', 'admin@gymfit.com', '$2y$10$vQlDioEKsil6Oc9cQ.PL4u3.I9YWq60dt5SKwVuf3KohWDJAUL1pu', 'admin'),
 ('Carlos Ramírez', 'socio@gymfit.com', '$2y$10$h2Ghqrl.bJgs/lxHCXZ1gecNYRi6ie1t5xWAFh8MwdhokcOToN5xO', 'usuario');

@@ -31,13 +31,13 @@ class AuthController {
             $error = 'Tienes que rellenar todos los campos.';
         }
         // El nombre solo puede llevar letras (también con tilde y ñ) y espacios.
-        // La u del final hace que PHP entienda bien los caracteres con tilde.
-        // Referencia: https://www.php.net/manual/es/reference.pcre.pattern.modifiers.php
+        // La u del final hace que PHP entienda bien los caracteres con tilde, lo explica
+        // el manual en https://www.php.net/manual/es/reference.pcre.pattern.modifiers.php
         elseif (!preg_match('/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ ]{2,100}$/u', $nombre)) {
             $error = 'El nombre solo puede tener letras y espacios, con un mínimo de 2.';
         }
-        // Para el email uso el filtro que ya trae PHP para comprobarlos.
-        // Referencia: https://www.php.net/manual/es/function.filter-var.php
+        // Para el email uso filter_var, que ya trae un filtro hecho para comprobarlos
+        // (https://www.php.net/manual/es/function.filter-var.php)
         elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             $error = 'El email no tiene un formato válido.';
         }
@@ -63,7 +63,7 @@ class AuthController {
         }
 
         // Cifro la contraseña antes de guardarla, nunca la guardo tal cual la escribe el usuario.
-        // Referencia: https://www.php.net/manual/es/function.password-hash.php
+        // La función la tienes explicada en https://www.php.net/manual/es/function.password-hash.php
         $passwordCifrada = password_hash($password, PASSWORD_DEFAULT);
         Usuario::crear($nombre, $email, $passwordCifrada);
 
@@ -89,7 +89,7 @@ class AuthController {
         // password_verify compara la contraseña que ha escrito con la cifrada que tengo guardada.
         // Si el usuario no existe o la contraseña no coincide doy el mismo mensaje en los dos casos,
         // así no le digo a nadie qué emails están registrados.
-        // Referencia: https://www.php.net/manual/es/function.password-verify.php
+        // Más información en https://www.php.net/manual/es/function.password-verify.php
         if (!$usuario || !password_verify($password, $usuario['password'])) {
             $_SESSION['mensaje'] = 'El email o la contraseña no son correctos.';
             $_SESSION['mensaje_tipo'] = 'error';
@@ -99,7 +99,7 @@ class AuthController {
 
         // Al entrar le cambio el identificador de sesión por uno nuevo. Así, si alguien
         // hubiera conseguido el id de sesión de antes del login, ya no le sirve de nada.
-        // Referencia: https://www.php.net/manual/es/function.session-regenerate-id.php
+        // Lo leí en el manual de PHP, https://www.php.net/manual/es/function.session-regenerate-id.php
         session_regenerate_id();
 
         // Guardo en la sesión solo lo que necesito para saber quién es y qué puede hacer.

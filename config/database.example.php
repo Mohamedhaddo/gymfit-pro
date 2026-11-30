@@ -21,12 +21,11 @@ define('MAX_TAMANO_IMAGEN', 2097152);
 define('RUTA_UPLOADS', __DIR__ . '/../public/uploads/actividades/');
 
 // Esta función me devuelve una conexión nueva a la base de datos cada vez que la llamo.
-// Le paso tres opciones a PDO:
-// ERRMODE_EXCEPTION para que si falla una consulta salte una excepción y me entere,
-// FETCH_ASSOC para que los resultados me lleguen como array con el nombre de las columnas,
-// y EMULATE_PREPARES a false para que las consultas preparadas las haga MySQL de verdad
-// y no PDO por su cuenta.
-// Referencia: https://www.php.net/manual/es/pdo.setattribute.php
+// A PDO le paso tres opciones. Con ERRMODE_EXCEPTION, si falla una consulta salta una
+// excepción y me entero. Con FETCH_ASSOC los resultados me llegan como un array con el
+// nombre de cada columna. Y poniendo EMULATE_PREPARES a false hago que las consultas
+// preparadas las haga MySQL de verdad y no PDO por su cuenta.
+// Las tres vienen explicadas en https://www.php.net/manual/es/pdo.setattribute.php
 function obtenerConexion() {
     $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
 
