@@ -14,7 +14,16 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($titulo ?? 'GymFit Pro'); ?> | GymFit Pro</title>
-    <!-- Mi hoja de estilos, la misma para todas las páginas -->
+    <!-- Cargo la fuente Inter desde Google Fonts, que es la que usé en el prototipo de Figma.
+         Los dos preconnect hacen que el navegador se conecte antes a los servidores de Google
+         y la fuente tarde menos en aparecer. El enlace lo saqué de la propia página de la fuente,
+         https://fonts.google.com/specimen/Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+
+    <!-- Mi hoja de estilos, la misma para todas las páginas. La pongo después de la fuente
+         para poder usarla dentro -->
     <link rel="stylesheet" href="public/css/estilos.css">
 </head>
 <body>

@@ -21,8 +21,9 @@
     --color-boton-oscuro: #242440;
     --radio: 12px;
     --transicion: 0.3s ease;
-    /* Uso las fuentes que ya trae el sistema para no tener que cargar ninguna de fuera */
-    --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* La fuente principal es Inter, que cargo desde Google Fonts en la cabecera.
+       Detrás dejo las del sistema por si la de Google no llegara a cargar */
+    --fuente: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 
