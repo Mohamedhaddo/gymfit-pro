@@ -12,23 +12,30 @@
 <section class="bloque">
     <h2>¿Por qué GymFit Pro?</h2>
 
+    <!-- Cada tarjeta lleva un icono de Font Awesome. Les pongo aria-hidden="true" porque son
+         solo decoración, así los lectores de pantalla no los leen y pasan directamente al título.
+         Lo recomiendan en https://docs.fontawesome.com/web/dig-deeper/accessibility -->
     <div class="rejilla-tarjetas">
         <article class="tarjeta">
+            <i class="fa-solid fa-users tarjeta-icono" aria-hidden="true"></i>
             <h3>Aforo en tiempo real</h3>
             <p>Ves al momento cuántas plazas quedan en cada clase, sin overbooking.</p>
         </article>
 
         <article class="tarjeta">
+            <i class="fa-solid fa-calendar-check tarjeta-icono" aria-hidden="true"></i>
             <h3>Reserva en dos clics</h3>
             <p>Reserva tu plaza desde el móvil o el ordenador en unos segundos.</p>
         </article>
 
         <article class="tarjeta">
+            <i class="fa-solid fa-clock tarjeta-icono" aria-hidden="true"></i>
             <h3>Cancela con margen</h3>
             <p>Si te surge algo, puedes cancelar siempre que falten más de dos horas para la clase.</p>
         </article>
 
         <article class="tarjeta">
+            <i class="fa-solid fa-dumbbell tarjeta-icono" aria-hidden="true"></i>
             <h3>Guía de ejercicios</h3>
             <p>Ejercicios organizados por grupo muscular, con instrucciones paso a paso.</p>
         </article>

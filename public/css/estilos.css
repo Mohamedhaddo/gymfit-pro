@@ -248,6 +248,16 @@ a:hover {
     transform: translateY(-4px);
 }
 
+/* El icono de Font Awesome que va encima del título de cada tarjeta.
+   Como los iconos de esta librería funcionan como si fueran letras,
+   el tamaño se lo doy con font-size y el color con color */
+.tarjeta-icono {
+    display: block;
+    font-size: 28px;
+    color: var(--color-acento);
+    margin-bottom: 14px;
+}
+
 .tarjeta h3 {
     font-size: 17px;
     margin-bottom: 10px;

@@ -22,6 +22,10 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 
+    <!-- Librería de iconos Font Awesome, la versión gratuita cargada desde el CDN de jsDelivr.
+         Cómo se instala viene en https://docs.fontawesome.com/web/setup/get-started -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+
     <!-- Mi hoja de estilos, la misma para todas las páginas. La pongo después de la fuente
          para poder usarla dentro -->
     <link rel="stylesheet" href="public/css/estilos.css">
