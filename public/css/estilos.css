@@ -241,11 +241,18 @@ a:hover {
     border-top: 4px solid var(--color-acento);
     border-radius: var(--radio);
     background-color: var(--color-tarjeta);
-    transition: transform var(--transicion);
+    /* Una sombra negra suave por debajo para que la tarjeta parezca que flota un poco
+       sobre el fondo. Los valores son desplazamiento horizontal, vertical, desenfoque
+       y color. Cómo funciona lo explican en https://developer.mozilla.org/es/docs/Web/CSS/box-shadow */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform var(--transicion), box-shadow var(--transicion);
 }
 
+/* Al pasar el ratón la tarjeta sube y la sombra se hace más grande y con un toque
+   del azul de acento, así parece que se levanta del fondo */
 .tarjeta:hover {
     transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 212, 255, 0.15);
 }
 
 /* El icono de Font Awesome que va encima del título de cada tarjeta.
