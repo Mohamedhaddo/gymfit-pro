@@ -199,10 +199,15 @@ a:hover {
     text-align: center;
 }
 
+/* Al titular le pongo una sombra oscura detrás de las letras para que se despegue
+   del degradado y se lea mejor, sobre todo en la parte morada más clara.
+   Funciona como box-shadow pero sobre el texto, lo vi en
+   https://developer.mozilla.org/es/docs/Web/CSS/text-shadow */
 .portada h1 {
     font-size: 36px;
     line-height: 1.2;
     margin-bottom: 14px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
 }
 
 .portada p {
